@@ -1,0 +1,76 @@
+name: Publish to GitHub Pages (maven-public)
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  pages-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache local Maven repository
+        uses: actions/cache@v6
+        env:
+          cache-name: cache-mvn
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache-name }}-
+            ${{ runner.os }}-build-
+            ${{ runner.os }}-
+
+      - name: Deploy to staging directory
+        run: ./mvnw clean deploy --no-transfer-progress -DskipTests=true -DaltDeploymentRepository=pages-staging::file://${{ github.workspace }}/staging
+
+      - name: Checkout maven-public
+        uses: actions/checkout@v7
+        with:
+          repository: power4j/maven-public
+          ref: main
+          token: ${{ secrets.GH_MAVEN_PUBLIC_TOKEN }}
+          path: maven-public
+
+      - name: Sync artifacts
+        run: |
+          mkdir -p maven-public/com/power4j
+          cp -r staging/com/power4j/* maven-public/com/power4j/
+
+      - name: Regenerate index.html
+        run: |
+          cd maven-public
+          find com/power4j -name "maven-metadata.xml" | sort > /tmp/meta-list.txt
+          {
+            echo "<!DOCTYPE html><html><head><meta charset='utf-8'><title>FIST Maven repository</title></head><body>"
+            echo "<h1>FIST Maven repository (static)</h1>"
+            echo "<p>Configure:</p><pre><repository><id>power4j-maven-public</id><url>https://power4j.github.io/maven-public/</url></repository></pre>"
+            echo "<h2>Artifacts</h2><ul>"
+            while IFS= read -r f; do
+              d=$(dirname "$f")
+              echo "<li><a href='$d/maven-metadata.xml'>$d</a></li>"
+            done < /tmp/meta-list.txt
+            echo "</ul></body></html>"
+          } > index.html
+
+      - name: Commit and push
+        run: |
+          cd maven-public
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "publish: artifacts from ${{ github.repository }}@${{ github.sha }}"
+          git push origin main
