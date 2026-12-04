@@ -1,11 +1,7 @@
-name: Publish to the Maven Central
+name: Publish to the Maven Central (manual)
+# Manual only — org-level File Count quota; Cloudsmith is the canonical release channel
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - snapshot
-    tags:
-      - '*'
 
 jobs:
   oss-deploy:
