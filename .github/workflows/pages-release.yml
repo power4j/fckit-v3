@@ -1,9 +1,7 @@
 name: Publish to GitHub Pages (maven-public)
+# Manual only — emergency fallback / snapshot demand
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - '*'
 
 permissions:
   contents: write
