@@ -1,6 +1,7 @@
 
 package com.power4j.fist.oauth2.extension.handler;
 
+import com.power4j.fist.auth.event.AuthRequestSnapshot;
 import com.power4j.fist.oauth2.extension.event.OauthSuccessEvent;
 import com.power4j.fist.oauth2.extension.utils.OAuth2EndpointUtils;
 import com.power4j.fist.support.spring.util.SpringEventUtil;
@@ -58,6 +59,7 @@ public class DefaultOauthSuccessHandler implements AuthenticationSuccessHandler 
 		}
 		OauthSuccessEvent event = OauthSuccessEvent.builder()
 			.request(request)
+			.requestSnapshot(AuthRequestSnapshot.from(request))
 			.grantType(grantType)
 			.authentication(accessTokenAuthentication)
 			.username(username)

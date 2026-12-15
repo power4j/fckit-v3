@@ -18,6 +18,7 @@
 package com.power4j.fist.auth.handler;
 
 import com.power4j.fist.auth.event.AuthFailureEvent;
+import com.power4j.fist.auth.event.AuthRequestSnapshot;
 import com.power4j.fist.support.spring.util.SpringEventUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -49,9 +50,11 @@ public class DefaultFormAuthenticationFailureHandler implements AuthenticationFa
 	public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
 			AuthenticationException exception) {
 		log.debug("Form Authentication Failure:{}", exception.getLocalizedMessage());
+		String username = request.getParameter("username");
 		AuthFailureEvent event = AuthFailureEvent.builder()
 			.request(request)
-			.username(request.getParameter("username"))
+			.requestSnapshot(AuthRequestSnapshot.from(request))
+			.username(username)
 			.exception(exception)
 			.build();
 		SpringEventUtil.publishEvent(event);

@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `AuthRequestSnapshot`，在认证事件发布时于请求线程快照客户端地址、请求行、请求头、参数、Cookie 等只读请求元数据，供异步事件监听器安全读取。
+
+### Deprecated
+
+- `AbstractAuthEvent.getRequest()` 标记为废弃，异步监听器应改用 `getRequestSnapshot()`；原始 `HttpServletRequest` 仅保留给请求线程内的同步监听器兼容使用。
+
 ## [3.15.4] - 2026-10-16
 
 ### Added

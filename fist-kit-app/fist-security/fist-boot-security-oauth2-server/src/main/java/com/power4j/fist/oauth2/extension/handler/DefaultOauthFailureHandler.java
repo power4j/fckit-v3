@@ -2,6 +2,7 @@
 package com.power4j.fist.oauth2.extension.handler;
 
 import com.power4j.coca.kit.common.lang.Result;
+import com.power4j.fist.auth.event.AuthRequestSnapshot;
 import com.power4j.fist.boot.common.api.Results;
 import com.power4j.fist.oauth2.extension.event.OauthFailureEvent;
 import com.power4j.fist.oauth2.extension.utils.OAuth2EndpointUtils;
@@ -41,14 +42,16 @@ public class DefaultOauthFailureHandler implements AuthenticationFailureHandler 
 	public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response,
 			AuthenticationException exception) {
 		String grantType = request.getParameter(OAuth2ParameterNames.GRANT_TYPE);
+		String username = OAuth2EndpointUtils.resolveUsername(request).orElse("");
 		if (log.isInfoEnabled()) {
 			log.info("OAuth authentication failed: {}", exception.getLocalizedMessage());
 		}
 		OauthFailureEvent event = OauthFailureEvent.builder()
 			.grantType(grantType)
-			.username(OAuth2EndpointUtils.resolveUsername(request).orElse(""))
+			.username(username)
 			.exception(exception)
 			.request(request)
+			.requestSnapshot(AuthRequestSnapshot.from(request))
 			.build();
 		SpringEventUtil.publishEvent(event);
 		try {

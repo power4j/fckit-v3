@@ -17,6 +17,7 @@
 
 package com.power4j.fist.auth.handler;
 
+import com.power4j.fist.auth.event.AuthRequestSnapshot;
 import com.power4j.fist.auth.event.AuthSuccessEvent;
 import com.power4j.fist.data.tenant.TenantConstant;
 import com.power4j.fist.data.tenant.TenantUtil;
@@ -51,9 +52,11 @@ public class TenantUrlAuthenticationSuccessHandler extends SimpleUrlAuthenticati
 		if (savedRequest == null) {
 			super.onAuthenticationSuccess(request, response, authentication);
 		}
+		String username = request.getParameter("username");
 		AuthSuccessEvent event = AuthSuccessEvent.builder()
 			.request(request)
-			.username(request.getParameter("username"))
+			.requestSnapshot(AuthRequestSnapshot.from(request))
+			.username(username)
 			.authentication(authentication)
 			.build();
 		SpringEventUtil.publishEvent(event);
