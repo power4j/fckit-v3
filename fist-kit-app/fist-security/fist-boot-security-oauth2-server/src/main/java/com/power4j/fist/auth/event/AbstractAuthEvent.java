@@ -17,9 +17,11 @@
 package com.power4j.fist.auth.event;
 
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.experimental.SuperBuilder;
+import org.springframework.lang.Nullable;
 
 import java.time.Instant;
 
@@ -36,6 +38,25 @@ public class AbstractAuthEvent {
 	@Builder.Default
 	private final Instant time = Instant.now();
 
+	@Deprecated
+	@Getter(AccessLevel.NONE)
 	private final HttpServletRequest request;
+
+	@Nullable
+	private final AuthRequestSnapshot requestSnapshot;
+
+	/**
+	 * 获取原始请求对象。
+	 * <p>
+	 * 原始 request 仅允许请求线程内的同步监听器使用；异步监听器必须使用 {@link #getRequestSnapshot()}。异步读取 request
+	 * 会在容器回收请求后抛出 {@link IllegalStateException}。
+	 * @return 原始请求对象
+	 * @deprecated 请改用 {@link #getRequestSnapshot()} 获取可在异步场景安全读取的只读快照
+	 */
+	@Deprecated
+	@Nullable
+	public HttpServletRequest getRequest() {
+		return this.request;
+	}
 
 }
