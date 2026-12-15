@@ -1,4 +1,5 @@
 [![Maven Central](https://img.shields.io/maven-central/v/com.power4j.fist3/fist-kit-dependencies)](https://central.sonatype.com/search?namespace=com.power4j.fist3&name=fist-kit-dependencies)
+[![Cloudsmith](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fdl.cloudsmith.io%2Fpublic%2Fpower4j%2Ffist3-release%2Fmaven%2Fcom%2Fpower4j%2Ffist3%2Ffist-kit-dependencies%2Fmaven-metadata.xml&label=Cloudsmith&logo=cloudsmith)](https://cloudsmith.io/~power4j/repos/fist3-release/packages/detail/maven/fist-kit-dependencies/latest/a=noarch;xg=com.power4j.fist3/)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/power4j/fckit-v3)
 
 ## 主要版本
