@@ -45,22 +45,22 @@ git_push() {
   fi
 }
 
-# ---- 版本号格式校验（仅允许 X.X.X）----
+# ---- 版本号格式校验（允许 X.X.X 及预发布后缀 X.X.X-rc1 / X.X.X-milestone1 等）----
 validate_version() {
   local ver="$1"
-  if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "错误：版本号格式不正确，必须为 X.X.X（如 3.11.0）"
+  if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9]+(\.[A-Za-z0-9]+)*)?$ ]]; then
+    echo "错误：版本号格式不正确，必须为 X.X.X 或 X.X.X-预发布后缀（如 3.16.0、3.16.0-rc1）"
     return 1
   fi
 }
 
 # ---- 交互式输入版本号 ----
-read -r -p "请输入发布版本号（格式 X.X.X，如 3.11.0）: " RELEASE_VERSION
+read -r -p "请输入发布版本号（格式 X.X.X 或 X.X.X-rc1，如 3.16.0-rc1）: " RELEASE_VERSION
 if ! validate_version "$RELEASE_VERSION"; then
   exit 1
 fi
 
-read -r -p "请输入下一个开发版本号（格式 X.X.X，如 3.12.0）: " NEXT_BASE_VERSION
+read -r -p "请输入下一个开发版本号（格式 X.X.X，如 3.17.0）: " NEXT_BASE_VERSION
 if ! validate_version "$NEXT_BASE_VERSION"; then
   exit 1
 fi
@@ -144,7 +144,8 @@ if [[ "$LOCAL_MODE" == true ]]; then
   echo "  [本地模式] 所有 push 已跳过，本地 git 状态已变更"
   echo "  提示：可用 git log --oneline -8 查看提交，用 git tag 查看 tag"
 else
-  echo "  - tag $TAG 已推送，GitHub Actions 将自动发布 $RELEASE_VERSION 到 Maven Central"
+  echo "  - tag $TAG 已推送，GitHub Actions 将自动发布 $RELEASE_VERSION 到 Cloudsmith (power4j/fist3-release)"
+  echo "  - 如需发布到 Maven Central 或 GitHub Pages，请在 GitHub Actions 手动触发对应 workflow"
 fi
 echo "  - 当前开发版本已升级为 $NEXT_VERSION"
 echo "========================================"

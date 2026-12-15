@@ -44,7 +44,7 @@
   </developers>
 
   <scm>
-    <url>https://github.com/power4j/fckit</url>
+    <url>https://github.com/power4j/fckit-v3</url>
     <connection>scm:git:git://github.com/power4j/fckit-v3.git</connection>
     <developerConnection>scm:git:https://github.com/power4j/fckit-v3.git</developerConnection>
     <tag>HEAD</tag>

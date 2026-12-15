@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-FIST Kit v3 是一个基于 Spring Boot 3.x / Spring Cloud 的企业级基础框架库，以 Maven 多模块形式组织，发布到 Maven Central。
+FIST Kit v3 是一个基于 Spring Boot 3.x / Spring Cloud 的企业级基础框架库，以 Maven 多模块形式组织，默认通过 Cloudsmith（`power4j/fist3-release`）发布。
 
 - JDK 17，Spring Boot 3.5.x，Spring Cloud 2025.0.x
-- 当前版本：3.11-SNAPSHOT
+- Maven 坐标：`com.power4j.fist3`，版本由根 POM 的 `${revision}` 统一管理
 
 ## 模块结构
 
@@ -61,3 +61,11 @@ mvn spring-javaformat:validate # 仅校验
 - **依赖管理**：所有版本号统一在 `fist-kit-dependencies/pom.xml` 中声明，子模块不写版本号
 - **自动配置**：应用层模块（`fist-boot-*`）遵循 Spring Boot starter 模式，通过 `spring.factories` 或 `AutoConfiguration.imports` 注册
 - **分层原则**：`fist-kit-infra` 不依赖 `fist-kit-app`，`fist-kit-app` 不依赖 `fist-kit-cloud`
+
+## 发布
+
+- 版本发布流程见 `docs/public/develop/release-process.md`；下游接入见 `docs/public/develop/downstream-setup.md`；变更记录见 `CHANGELOG.md`
+- 发布通道（详见 `docs/public/develop/release-process.md`）：
+  - **Cloudsmith（主通道）**：push tag 自动发布到 `power4j/fist3-release`（`cloudsmith-release.yml`）
+  - **Maven Central（手动）**：`oss-deploy.yml` 仅手工触发——org 级 File Count 配额限制，默认不发 Central
+  - **GitHub Pages（应急）**：`pages-release.yml` 手工触发，发布静态仓 `power4j.github.io/maven-public`；SNAPSHOT 类需求走此通道
