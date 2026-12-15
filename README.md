@@ -8,6 +8,11 @@
 - spring-cloud: `2025`
 - spring-cloud-alibaba: `2023`
 
+## 文档
+
+- [下游接入 Maven 仓库](docs/public/develop/downstream-setup.md)
+- [版本发布流程](docs/public/develop/release-process.md)
+
 ## Package Repository Hosting
 
 Package repository hosting is graciously provided by [Cloudsmith](https://cloudsmith.com).

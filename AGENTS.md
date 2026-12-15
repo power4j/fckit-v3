@@ -4,7 +4,7 @@
 
 ## 1. 项目定位
 
-FIST Kit v3 是基于 Spring Boot 3.x / Spring Cloud 的 Java 基础框架库，以 Maven 多模块形式组织，并发布到 Maven Central。
+FIST Kit v3 是基于 Spring Boot 3.x / Spring Cloud 的 Java 基础框架库，以 Maven 多模块形式组织，默认发布至 Cloudsmith（`power4j/fist3-release`），Maven Central 与 GitHub Pages 静态仓为手动辅助/应急通道。
 
 当前仓库事实：
 
@@ -13,7 +13,7 @@ FIST Kit v3 是基于 Spring Boot 3.x / Spring Cloud 的 Java 基础框架库，
 - Spring Boot：`3.5.x`
 - Spring Cloud：`2025.0.x`
 - 根版本号来源：根 `pom.xml` 的 `<revision>`
-- 发布形态：Maven Central 组件、BOM、starter、基础设施工具包、示例与基准测试
+- 发布形态：Maven 组件（默认主通道 Cloudsmith `power4j/fist3-release`，手动辅助通道 Maven Central / GitHub Pages）、BOM、starter、基础设施工具包、示例与基准测试
 
 本项目不是 TypeScript SDK 项目，不使用 `pnpm`、`tsup`、`Vitest`、ESLint 或 Prettier 作为主构建链路。
 
@@ -174,8 +174,8 @@ Windows 环境使用：
 - 不把无关改动混入同一提交。
 - 未经明确确认，不推送远程分支、tag 或发布制品。
 - 远程 push、merge、打 tag 归类为发布动作。
-- Maven Central 上线归类为部署动作。
-- 发布流程以 `docs/public/develop/release-process.md` 和根目录发布脚本为准。
+- Cloudsmith、Maven Central 与 GitHub Pages 制品上线归类为部署动作。
+- 发布流程以 `docs/public/develop/release-process.md` 和根目录发布脚本为准；下游仓库接入以 `docs/public/develop/downstream-setup.md` 为准。
 
 ## 11. 交付标准
 

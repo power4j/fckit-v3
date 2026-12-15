@@ -4,8 +4,8 @@ FIST Kit 3.x（`com.power4j.fist3`） 通过三个通道发布，Maven Central �
 
 | 通道 | 地址 | 定位 |
 |---|---|---|
-| Maven Central | `https://repo1.maven.org/maven2/` | 版本可能滞后 |
-| **Cloudsmith**（权威源） | `https://maven.cloudsmith.io/power4j/fist3-release` | 最新版本一定在这里 |
+| Maven Central | `https://repo1.maven.org/maven2/` | 版本可能滞后（fist-kit 家族默认不发） |
+| **Cloudsmith**（权威源） | `https://dl.cloudsmith.io/public/power4j/fist3-release/maven/` | 最新版本一定在这里 |
 | GitHub Pages 静态仓 | `https://power4j.github.io/maven-public/` | 应急备用 / SNAPSHOT |
 
 ## 前置说明
@@ -24,13 +24,13 @@ fist-kit 依赖 tile 等同组织库，profile 需同时声明多个仓库（各
     <repositories>
       <repository>
         <id>power4j-fist3</id>
-        <url>https://maven.cloudsmith.io/power4j/fist3-release</url>
+        <url>https://dl.cloudsmith.io/public/power4j/fist3-release/maven/</url>
         <releases><enabled>true</enabled><updatePolicy>daily</updatePolicy></releases>
         <snapshots><enabled>false</enabled></snapshots>
       </repository>
       <repository>
         <id>power4j-tile</id>
-        <url>https://maven.cloudsmith.io/power4j/tile-release</url>
+        <url>https://dl.cloudsmith.io/public/power4j/tile-release/maven/</url>
         <releases><enabled>true</enabled><updatePolicy>daily</updatePolicy></releases>
         <snapshots><enabled>false</enabled></snapshots>
       </repository>
@@ -68,8 +68,9 @@ mvn -Ppower4j-repos compile
 内网环境不通外网时，在私有 Nexus 上为本通道建立 proxy 仓库：
 | Nexus proxy 仓 | 远端地址 |
 |---|---|
-| `power4j-fist3` | `https://maven.cloudsmith.io/power4j/fist3-release` |
-| `power4j-tile` | `https://maven.cloudsmith.io/power4j/tile-release` |
+| `power4j-fist3` | `https://dl.cloudsmith.io/public/power4j/fist3-release/maven/` |
+| `power4j-tile` | `https://dl.cloudsmith.io/public/power4j/tile-release/maven/` |
+| （可选）`power4j-pages` | `https://power4j.github.io/maven-public/` |
 
 将其纳入组仓（group）后，构建机指向组仓即可，应用零配置。Nexus 缓存还能抵御远端抖动。
 
