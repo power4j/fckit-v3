@@ -16,13 +16,24 @@
 
 package com.power4j.fist.oauth2.extension.handler;
 
+import com.power4j.fist.oauth2.extension.event.OauthFailureEvent;
+import com.power4j.fist.support.spring.util.ApplicationContextHolder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.context.ApplicationContext;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.test.util.ReflectionTestUtils;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 /**
  * @author Codex
@@ -41,6 +52,41 @@ class DefaultOauthFailureHandlerTest {
 		Assertions.assertDoesNotThrow(
 				() -> ReflectionTestUtils.invokeMethod(handler, "writeErrorResponse", request, response, exception));
 		Assertions.assertTrue(response.getContentAsString().contains("认证模式已禁用"));
+	}
+
+	@Test
+	@SuppressWarnings("deprecation")
+	void shouldPublishEventWithRequestSnapshot() throws Exception {
+		ApplicationContext applicationContext = mock(ApplicationContext.class);
+		ApplicationContextHolder holder = new ApplicationContextHolder();
+		holder.setApplicationContext(applicationContext);
+		try {
+			DefaultOauthFailureHandler handler = new DefaultOauthFailureHandler();
+			MockHttpServletRequest request = new MockHttpServletRequest();
+			request.addParameter("grant_type", "password");
+			request.addParameter("username", "alice");
+			request.addHeader("X-Forwarded-For", "203.0.113.10");
+			request.setRemoteAddr("10.0.0.10");
+			MockHttpServletResponse response = new MockHttpServletResponse();
+			OAuth2AuthenticationException exception = new OAuth2AuthenticationException(
+					new OAuth2Error("invalid_grant"), "bad grant");
+
+			handler.onAuthenticationFailure(request, response, exception);
+
+			ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+			verify(applicationContext).publishEvent(captor.capture());
+			OauthFailureEvent event = assertInstanceOf(OauthFailureEvent.class, captor.getValue());
+			assertNotNull(event.getRequestSnapshot());
+			assertEquals("203.0.113.10", event.getRequestSnapshot().getRemoteIp());
+			assertEquals("10.0.0.10", event.getRequestSnapshot().getRemoteAddr());
+			assertSame(request, event.getRequest());
+			assertEquals("password", event.getGrantType());
+			assertEquals("alice", event.getUsername());
+			assertSame(exception, event.getException());
+		}
+		finally {
+			holder.destroy();
+		}
 	}
 
 }
