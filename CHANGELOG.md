@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [3.15.5] - 2026-12-15
+
 ### Added
 
 - 新增 `AuthRequestSnapshot`，在认证事件发布时于请求线程快照客户端地址、请求行、请求头、参数、Cookie 等只读请求元数据，供异步事件监听器安全读取。
@@ -13,6 +15,7 @@
 ### Changed
 
 - 制品默认发布通道调整为 Cloudsmith（`power4j/fist3-release`），Maven Central 与 GitHub Pages 静态仓（`power4j.github.io/maven-public`）作为手动触发的辅助与应急通道；下游仓库接入配置详见 `docs/public/develop/downstream-setup.md`。
+- 升级 Guava（`33.8.0-jre`）、MyBatis-Plus（`3.5.18.1`）、MyBatis Spring（`3.0.6`）、Bucket4j（`8.23.0`）、Springdoc OpenAPI（`2.10.1`）、Swagger Core（`2.2.56`）、Bouncy Castle（`1.87`）、OAuth2 OIDC SDK（`11.39`）与 OkHttp（`4.12.1`）等依赖版本。
 
 ### Deprecated
 
