@@ -12,9 +12,11 @@ variables:
   # when running from the command line.
   # `installAtEnd` and `deployAtEnd` are only effective with recent version of the corresponding plugins.
   MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
+  # MVN_CLI
+  MVN_CLI: "mvnd"
 
-# This template uses jdk11
-image: maven:3.6.3-openjdk-17
+# This template uses jdk21
+image: docker.1ms.run/power4j/mvnd:1.0.6-temurin-21-jdk-jammy
 
 # Cache downloaded dependencies and plugins between builds.
 # To keep cache across branches add 'key: "$CI_JOB_NAME"'
@@ -26,7 +28,7 @@ cache:
 before_script:
   - echo ${USER}
   - echo ${JAVA_HOME}
-  - mvn -version
+  - ${MVN_CLI} -version
   - cp -f /shared/maven/settings.xml  $HOME/.m2/settings.xml
 after_script:
   - rm -f $HOME/.m2/settings.xml
@@ -43,7 +45,7 @@ stages:
 merge-check:
   stage: verify
   script:
-    - 'mvn $MAVEN_CLI_OPTS clean verify -U'
+    - '${MVN_CLI} $MAVEN_CLI_OPTS clean verify -U'
   tags:
     - docker
   rules:
@@ -52,14 +54,14 @@ merge-check:
 mvn-compile:
   stage: compile
   script:
-    - 'mvn $MAVEN_CLI_OPTS clean compile -U'
+    - '${MVN_CLI} $MAVEN_CLI_OPTS clean compile -U'
   tags:
     - docker
 
 mvn-test:
   stage: test
   script:
-    - 'mvn $MAVEN_CLI_OPTS clean test -U'
+    - '${MVN_CLI} $MAVEN_CLI_OPTS clean test -U'
   rules:
     - if: '$CI_COMMIT_REF_PROTECTED == "true"'
       when: manual
@@ -70,7 +72,7 @@ mvn-test:
 mvn-package:
   stage: package
   script:
-    - 'mvn $MAVEN_CLI_OPTS clean package -U -DskipTests'
+    - '${MVN_CLI} $MAVEN_CLI_OPTS clean package -U -DskipTests'
   artifacts:
     name: "${CI_BUILD_NAME}_${CI_BUILD_REF_NAME}"
     paths:
@@ -88,7 +90,7 @@ push-oss:
 #  dependencies:
 #    - mvn-test
   script:
-    - "mvn clean deploy -Dgpg.passphrase=${GPG_PWD} -DskipTests=true -P 'oss-release'"
+    - "${MVN_CLI} clean deploy -Dgpg.passphrase=${GPG_PWD} -DskipTests=true -P 'oss-release'"
   when: manual
   tags:
     - docker
