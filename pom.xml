@@ -68,7 +68,7 @@
     <flatten-maven-plugin.version>1.10.0</flatten-maven-plugin.version>
     <gmavenplus-plugin.version>5.1.0</gmavenplus-plugin.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
-    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
     <git-commit-id-plugin.version>10.1.1</git-commit-id-plugin.version>
     <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
