@@ -69,8 +69,8 @@
     <gmavenplus-plugin.version>5.1.0</gmavenplus-plugin.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-    <git-commit-id-plugin.version>10.0.1</git-commit-id-plugin.version>
-    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+    <git-commit-id-plugin.version>10.1.1</git-commit-id-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
     <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
@@ -88,15 +88,15 @@
     <bcprov-18.version>1.87</bcprov-18.version>
     <jasypt-spring-boot.version>4.0.4</jasypt-spring-boot.version>
     <mybatis-spring.version>3.0.6</mybatis-spring.version>
-    <mybatis-plus.version>3.5.18.1</mybatis-plus.version>
+    <mybatis-plus.version>3.5.19</mybatis-plus.version>
     <mapstruct.version>1.6.3</mapstruct.version>
     <springfox.version>3.0.0</springfox.version>
     <swagger3-api.version>2.2.56</swagger3-api.version>
-    <springdoc-openapi.version>2.10.1</springdoc-openapi.version>
+    <springdoc-openapi.version>2.10.2</springdoc-openapi.version>
     <spring-boot-admin.version>3.5.11</spring-boot-admin.version>
     <spring.oauth2-authorization-server.version>1.5.8</spring.oauth2-authorization-server.version>
     <spring-security-jwt.version>1.1.1.RELEASE</spring-security-jwt.version>
-    <oauth2-oidc-sdk.version>11.39</oauth2-oidc-sdk.version>
+    <oauth2-oidc-sdk.version>11.39.1</oauth2-oidc-sdk.version>
     <transmittable-thread-local.version>2.14.5</transmittable-thread-local.version>
     <excel-spring-boot-starter.version>3.4.3</excel-spring-boot-starter.version>
     <seancfoley.ipaddress.version>5.6.2</seancfoley.ipaddress.version>
