@@ -50,6 +50,8 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /**
+ * 本类的写方法通过 Spring 代理开启或加入事务。查询和构造 Wrapper 不开启事务。 子类的复合写操作需在入口或调用方声明事务，内部调用不会触发事务代理。
+ *
  * @author CJ (power4j@outlook.com)
  * @date 2021/9/18
  * @since 1.0
@@ -57,7 +59,6 @@ import java.util.stream.StreamSupport;
  * @param <T> 实体类型
  * @param <ID> 主键类型
  */
-@Transactional(rollbackFor = Exception.class)
 public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable> extends CrudRepository<M, T>
 		implements Repository<T, ID> {
 
@@ -65,12 +66,14 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	private LambdaHelper<T> lambdaHelper;
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public T saveOne(T entity) {
 		save(entity);
 		return entity;
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public List<T> saveAll(Iterable<T> entities) {
 		List<T> list = toList(entities);
 		saveBatch(list, Repository.DEFAULT_BATCH_SIZE);
@@ -78,12 +81,14 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public T updateOneById(T entity) {
 		updateById(entity);
 		return entity;
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public List<T> updateAllById(Iterable<T> entities) {
 		return updateAllById(entities, Repository.DEFAULT_BATCH_SIZE);
 	}
@@ -120,11 +125,13 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public void deleteOneById(ID id) {
 		removeById(id);
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public void deleteAllById(Iterable<? extends ID> ids) {
 		if (ObjectUtils.isEmpty(ids)) {
 			return;
@@ -133,6 +140,7 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public void deleteAll() {
 		remove(Wrappers.emptyWrapper());
 	}
@@ -144,6 +152,7 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public List<T> saveAll(Iterable<T> entities, int batchSize) {
 		List<T> list = toList(entities);
 		saveBatch(list, batchSize);
@@ -151,6 +160,7 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public List<T> updateAllById(Iterable<T> entities, int batchSize) {
 		List<T> list = toList(entities);
 		updateBatchById(list, batchSize);
@@ -184,6 +194,7 @@ public class BaseRepository<M extends BaseMapper<T>, T, ID extends Serializable>
 	}
 
 	@Override
+	@Transactional(rollbackFor = Exception.class)
 	public long deleteAllBy(@Nullable Wrapper<T> queryWrapper) {
 		return getBaseMapper().delete(queryWrapper);
 	}
